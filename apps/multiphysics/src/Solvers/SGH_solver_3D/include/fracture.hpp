@@ -93,7 +93,8 @@ struct cohesive_zones_t {
     real_t omega_y = 0.0; // rotation about x2 axis (rad/time)
     real_t omega_z = 0.0; // rotation about x3 axis (rad/time)
     real_t cz_opening_rate = 0.0; // constant rate of opening for cohesive zone interface
-    real_t x_interface = 0.0; // x inferface location for reorientation validation mode
+    real_t cz_opening_beta = 0.0; // quadratic opening coefficient: s(t) = cz_opening_rate*t + cz_opening_beta*t^2
+    real_t x_interface = 0.0; // x interface location for reorientation validation mode
     CArrayKokkos<real_t> initial_coords; // initial nodal coordinates of the mesh
     CArrayKokkos<int> cz_b_side_flag; // flag for nodes on B side of interface for opening 
 
