@@ -62,7 +62,9 @@ ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 /////////////////////////////////////////////////////////////////////////////
 namespace HypoPlasticityModel {
 
-    const real_t fuzz = 1.e-16;
+    // guards divide-by-zero; 1e-16 underflows to zero in narrow real_t (e.g. half),
+    // so floor it at the smallest normal value of real_t
+    static constexpr real_t fuzz = mtr::prec::fmax((real_t)1e-16, mtr::prec::epsilon<real_t>());  
     
     /**
      * @brief Initialize the strength state variables for the material points.
@@ -356,7 +358,9 @@ namespace HypoPlasticityModel {
 /////////////////////////////////////////////////////////////////////////////
 namespace HypoPlasticityRZModel {
 
-    const real_t fuzz = 1.e-16;
+    // guards divide-by-zero; 1e-16 underflows to zero in narrow real_t (e.g. half),
+    // so floor it at the smallest normal value of real_t
+    static constexpr real_t fuzz = mtr::prec::fmax((real_t)1e-16, mtr::prec::epsilon<real_t>());  
 
     /**
      * @brief Initialize the strength state variables for the material points (RZ version).
