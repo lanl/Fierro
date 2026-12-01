@@ -33,7 +33,7 @@ jobs:
       with:
         fetch-depth: 1
 
-    # actions/checkout follows the Elements gitlink commit, not branch = MATAR_V1
+    # actions/checkout follows the Elements gitlink commit, not branch = MATAR_Updates
     # in .gitmodules. Update only Elements to that branch tip, then init nested
     # submodules (e.g. matar) at the commits pinned by that Elements revision.
     - name: Update Elements to configured branch
