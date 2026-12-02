@@ -49,9 +49,9 @@ void lagrange_1D(const CArrayKokkos<real_t>& dof_positions_1d,
 {
     const real_t xa = dof_positions_1d(a);
 
-    double num  = (real_t)1.0;  // prod_{b != a} (x - x_b)
+    double num  = 1.0;  // prod_{b != a} (x - x_b)
     real_t dnum = 0.0;  // derivative of num
-    double den  = (real_t)1.0;  // prod_{b != a} (x_a - x_b)
+    double den  = 1.0;  // prod_{b != a} (x_a - x_b)
 
     for (size_t b = 0; b < num_dofs_1d; b++) {
         if (b == a) continue;
@@ -115,8 +115,8 @@ void get_normal(const CArrayKokkos<real_t>& dof_positions_1d,
     // orientation from the face: fixed_val is the reference outward sign (even -1, odd +1),
     // and eta faces flip because cyclic order (mu, xi) reverses the surface (xi, eta) order
     const size_t fixed_dim = face_lid/2;
-    const real_t fixed_val = (face_lid % 2 == 0) ? -(real_t)1.0 : (real_t)1.0;
-    const real_t orient    = (fixed_dim == 1) ? -(real_t)1.0 : (real_t)1.0;
+    const real_t fixed_val = (face_lid % 2 == 0) ? -(real_t)1.0 : 1.0;
+    const real_t orient    = (fixed_dim == 1) ? -(real_t)1.0 : 1.0;
     const real_t sign      = fixed_val*orient;
 
     normal[0] = sign*(dx_dxi[1]*dx_deta[2] - dx_dxi[2]*dx_deta[1]);
@@ -298,10 +298,10 @@ void lagrange_1D_d2(const CArrayKokkos<real_t>& dof_positions_1d,
 {
     const real_t xa = dof_positions_1d(a);
 
-    double num   = (real_t)1.0;  // prod_{b != a} (x - x_b)
+    double num   = 1.0;  // prod_{b != a} (x - x_b)
     real_t dnum  = 0.0;  // first derivative of num
     real_t ddnum = 0.0;  // second derivative of num
-    double den   = (real_t)1.0;  // prod_{b != a} (x_a - x_b)
+    double den   = 1.0;  // prod_{b != a} (x_a - x_b)
 
     for (size_t b = 0; b < num_dofs_1d; b++) {
         if (b == a) continue;
