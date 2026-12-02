@@ -197,10 +197,10 @@ void TLQS3D::get_chebyshev_bounds(real_t& alpha,
         MATAR_FENCE();
 
         // 2. Compute Dot Products for Rayleigh Quotient using 6-arg FOR_REDUCE_SUM
-        double v_dot_w = (real_t)0.0;
-        double v_dot_v = (real_t)0.0;
+        double v_dot_w = 0.0;
+        double v_dot_v = 0.0;
 
-        double local_v_dot_w = (real_t)0.0;
+        double local_v_dot_w = 0.0;
         FOR_REDUCE_SUM(i, 0, (int)num_owned_nodes, local_v_dot_w, {
             if(shared_tally_owned_nodes(i)){
                 for (int j = 0; j < 3; j++) {
@@ -211,7 +211,7 @@ void TLQS3D::get_chebyshev_bounds(real_t& alpha,
 
         MPI_Allreduce(MPI_IN_PLACE, &v_dot_w, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
 
-        double local_v_dot_v = (real_t)0.0;
+        double local_v_dot_v = 0.0;
         FOR_REDUCE_SUM(i, 0, (int)num_owned_nodes, local_v_dot_v, {
             if(shared_tally_owned_nodes(i)){
                 for (int j = 0; j < 3; j++) {
@@ -227,8 +227,8 @@ void TLQS3D::get_chebyshev_bounds(real_t& alpha,
         lambda_max = v_dot_w / (v_dot_v + (real_t)1e-16);
 
         // 3. Normalize w vector to update our guess v: v = w / ||w||_2
-        double w_norm2 = (real_t)0.0;
-        double local_w_norm2 = (real_t)0.0;
+        double w_norm2 = 0.0;
+        double local_w_norm2 = 0.0;
         FOR_REDUCE_SUM(i, 0, (int)num_owned_nodes, local_w_norm2, {
             if(shared_tally_owned_nodes(i)){
                 for (int j = 0; j < 3; j++) {

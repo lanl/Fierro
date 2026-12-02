@@ -46,8 +46,8 @@ double get_lebesgue_constant_1d(const CArrayKokkos<real_t>& dof_positions_1d,
 {
     const real_t h = (real_t)2.0/double(num_samples - 1);
 
-    double lambda_lcl = (real_t)0.0;
-    double lambda_1d  = (real_t)0.0;
+    double lambda_lcl = 0.0;
+    double lambda_1d  = 0.0;
 
     FOR_REDUCE_MAX(sample, 0, num_samples, lambda_lcl, {
 
@@ -250,7 +250,7 @@ void get_dynamic_compliance(const size_t num_bdy_nodes,
 
     FOR_ALL(bdy_node_lid, 0, num_bdy_nodes, {
         const real_t mass = bdy_node_mass(bdy_node_lid);
-        const real_t c    = (mass > (real_t)0.0) ? half_dt2/mass : (real_t)0.0;
+        const real_t c    = (mass > (real_t)0.0) ? half_dt2/mass : 0.0;
         for (size_t dim = 0; dim < 3; dim++) {
             bdy_node_compliance(bdy_node_lid, dim) = c;
         }

@@ -24,7 +24,7 @@ double compute_total_volume(const DCArrayKokkos<size_t>& nodes_in_elem,
     const DCArrayKokkos<real_t>& qpt_w_1d      = quad.qpt_weights_1d;
 
     double vol_local;
-    double total_vol = (real_t)0.0;
+    double total_vol = 0.0;
     FOR_REDUCE_SUM(elem_gid, 0, num_elems, vol_local, {
 
         for (size_t qk = 0; qk < n_qpts_1d; ++qk) {
@@ -209,7 +209,7 @@ double compute_total_volume_from_cache(const DCArrayKokkos<real_t>& detj0,
     const DCArrayKokkos<real_t>& qpt_w_1d = quad.qpt_weights_1d;
 
     double vol_local;
-    double total_vol = (real_t)0.0;
+    double total_vol = 0.0;
     FOR_REDUCE_SUM(elem_gid, 0, num_elems, vol_local, {
 
         for (size_t qk = 0; qk < n_qpts_1d; ++qk) {
@@ -267,7 +267,7 @@ double compute_total_mass(const DCArrayKokkos<real_t>& rho0_detj0_w,
                           const size_t                 num_gauss_pts)
 {
     double m_local;
-    double total_mass = (real_t)0.0;
+    double total_mass = 0.0;
     FOR_REDUCE_SUM(g, 0, num_gauss_pts, m_local, {
         m_local += rho0_detj0_w(g);
     }, total_mass);

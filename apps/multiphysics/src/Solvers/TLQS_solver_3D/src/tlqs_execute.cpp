@@ -755,8 +755,8 @@ void TLQS3D::execute(SimulationParameters_t& SimulationParamaters,
             for (int cgm_iter = 0; cgm_iter < max_iter; cgm_iter++) {
 
                 // r_k^T * z_k
-                double rktzk = (real_t)0.0;
-                double loc_rktzk = (real_t)0.0;
+                double rktzk = 0.0;
+                double loc_rktzk = 0.0;
                 FOR_REDUCE_SUM(i, 0, (int)mesh.num_owned_nodes, loc_rktzk, {
                     if(mesh.shared_tally_owned_nodes(i)) {
                         for (int j = 0; j < 3; j++) {
@@ -797,8 +797,8 @@ void TLQS3D::execute(SimulationParameters_t& SimulationParamaters,
                 Kokkos::fence(); */
 
                 // check convergence on true residual norm
-                double rkp1trkp1 = (real_t)0.0;
-                double loc_rkp1trkp1 = (real_t)0.0;
+                double rkp1trkp1 = 0.0;
+                double loc_rkp1trkp1 = 0.0;
                 FOR_REDUCE_SUM(i, 0, (int)mesh.num_owned_nodes, loc_rkp1trkp1, {
                     if(mesh.shared_tally_owned_nodes(i)){
                         for (int j = 0; j < 3; j++) {
@@ -815,8 +815,8 @@ void TLQS3D::execute(SimulationParameters_t& SimulationParamaters,
                 }
 
                 // r_{k+1}^T * z_{k+1}
-                double rkp1tzkp1 = (real_t)0.0;
-                double loc_rkp1tzkp1 = (real_t)0.0;
+                double rkp1tzkp1 = 0.0;
+                double loc_rkp1tzkp1 = 0.0;
                 FOR_REDUCE_SUM(i, 0, (int)mesh.num_owned_nodes, loc_rkp1tzkp1, {
                     if(mesh.shared_tally_owned_nodes(i)){
                         for (int j = 0; j < 3; j++) {
@@ -994,8 +994,8 @@ void TLQS3D::execute(SimulationParameters_t& SimulationParamaters,
             bool   contact_settled    = true;
             bool   contact_changed    = false;
             size_t contact_num_active = 0;
-            double contact_max_dF     = (real_t)0.0;
-            double contact_max_F      = (real_t)0.0;
+            double contact_max_dF     = 0.0;
+            double contact_max_F      = 0.0;
             if (doing_contact) {
 
                 // current configuration (coords is otherwise only updated at the end of the load step,
@@ -1064,8 +1064,8 @@ void TLQS3D::execute(SimulationParameters_t& SimulationParamaters,
             }, norm_den);
 
             double norm = Kokkos::sqrt(norm_num / norm_den); */
-            double norm = (real_t)0.0;
-            double loc_norm = (real_t)0.0;
+            double norm = 0.0;
+            double loc_norm = 0.0;
             FOR_REDUCE_SUM(i, 0, (int)mesh.num_owned_nodes, loc_norm, {
                 if(mesh.shared_tally_owned_nodes(i)){
                     for (int j = 0; j < 3; j++) {

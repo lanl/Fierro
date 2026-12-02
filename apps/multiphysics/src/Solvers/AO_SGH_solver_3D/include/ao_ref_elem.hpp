@@ -165,7 +165,7 @@ void lagrange_basis_grad_1d_at(const ViewCArrayKokkos<real_t>& grad_basis_out,
                                const real_t x)
 {
     for (size_t i = 0; i < num_nodes_1d; i++) {
-        double accum = (real_t)0.0;
+        double accum = 0.0;
         for (size_t m = 0; m < num_nodes_1d; m++) {
             if (m == i) {
                 continue;

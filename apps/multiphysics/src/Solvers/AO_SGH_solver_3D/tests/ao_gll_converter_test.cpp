@@ -132,9 +132,9 @@ static void test_single_element_p3()
         {0,0,p}, {p,0,p}, {0,p,p}, {p,p,p}
     };
     for (int v = 0; v < 8; ++v) {
-        const real_t ex = (cv[v][0] == p) ? (real_t)1.0 : (real_t)0.0;
-        const real_t ey = (cv[v][1] == p) ? (real_t)1.0 : (real_t)0.0;
-        const real_t ez = (cv[v][2] == p) ? (real_t)1.0 : (real_t)0.0;
+        const real_t ex = (cv[v][0] == p) ? (real_t)1.0 : 0.0;
+        const real_t ey = (cv[v][1] == p) ? (real_t)1.0 : 0.0;
+        const real_t ez = (cv[v][2] == p) ? (real_t)1.0 : 0.0;
         const size_t g  = gid(cv[v][0], cv[v][1], cv[v][2]);
         check_close(coords.host(g, 0), ex, tol, "corner_x v=" + std::to_string(v));
         check_close(coords.host(g, 1), ey, tol, "corner_y v=" + std::to_string(v));

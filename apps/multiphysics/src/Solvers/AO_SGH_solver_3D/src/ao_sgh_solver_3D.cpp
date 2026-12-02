@@ -389,7 +389,7 @@ double compute_cfl_dt(const DCArrayKokkos<real_t>&            jac_inv,
                       const real_t                            cfl)
 {
     const real_t inv_p = (real_t)1.0 / static_cast<double>(p_order);
-    double inv_dt_max = (real_t)0.0;
+    double inv_dt_max = 0.0;
     double inv_dt_local;
     FOR_REDUCE_MAX(g, 0, num_gauss_pts, inv_dt_local, {
         if (detj(g) <= (real_t)0.0) {

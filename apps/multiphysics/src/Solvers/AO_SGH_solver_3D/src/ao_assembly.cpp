@@ -57,7 +57,7 @@ void assemble_lumped_mass(const DCArrayKokkos<size_t>& nodes_in_elem,
         for (size_t c = 0; c < nd; ++c) {
             for (size_t b = 0; b < nd; ++b) {
                 for (size_t a = 0; a < nd; ++a) {
-                    double m_local = (real_t)0.0;
+                    double m_local = 0.0;
                     for (size_t qk = 0; qk < nq; ++qk) {
                         m_local += B(qk, c) * V(elem_gid, a, b, qk);
                     }

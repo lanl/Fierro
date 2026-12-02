@@ -560,9 +560,9 @@ double sum_domain_internal_energy_rz(
     const DRaggedRightArrayKokkos<real_t>& MaterialPoints_sie)
 {
 
-    double IE_sum = (real_t)0.0;
-    double IE_loc_sum = (real_t)0.0;
-    double IE_global_sum = (real_t)0.0;
+    double IE_sum = 0.0;
+    double IE_loc_sum = 0.0;
+    double IE_global_sum = 0.0;
 
     FOR_REDUCE_SUM(elem_gid, 0, mesh.num_owned_elems, IE_sum, {
         size_t num_materials = MeshtoMaterialMaps.num_mats_in_elem(elem_gid);
@@ -586,9 +586,9 @@ double sum_domain_kinetic_energy_rz(
     const CArrayKokkos<real_t>& node_extensive_mass)
 {
     // extensive KE
-    double KE_sum = (real_t)0.0;
-    double KE_loc_sum = (real_t)0.0;
-    double KE_global_sum = (real_t)0.0;
+    double KE_sum = 0.0;
+    double KE_loc_sum = 0.0;
+    double KE_global_sum = 0.0;
 
     FOR_REDUCE_SUM(node_gid, 0, mesh.num_owned_nodes, KE_loc_sum, {
         if(mesh.shared_tally_owned_nodes(node_gid)){
@@ -615,8 +615,8 @@ double sum_domain_material_mass_rz(
     const MeshtoMaterialMap_t& MeshtoMaterialMaps,
     const DRaggedRightArrayKokkos<real_t>& MaterialPoints_mass)
 {
-    double mass_loc_sum = (real_t)0.0;
-    double sum = (real_t)0.0;
+    double mass_loc_sum = 0.0;
+    double sum = 0.0;
     FOR_REDUCE_SUM(elem_gid, 0, mesh.num_owned_elems, sum, {
         size_t num_materials = MeshtoMaterialMaps.num_mats_in_elem(elem_gid);
 
@@ -629,7 +629,7 @@ double sum_domain_material_mass_rz(
         }
     }, mass_loc_sum);
     Kokkos::fence();
-    double mass_sum = (real_t)0.0;
+    double mass_sum = 0.0;
     MPI_Allreduce(&mass_loc_sum, &mass_sum, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
     return mass_sum;
 } // end function
@@ -638,8 +638,8 @@ double sum_domain_material_mass_rz(
 double sum_domain_node_mass_rz(const swage::Mesh_t& mesh,
     const CArrayKokkos<real_t>& node_extensive_mass)
 {
-    double mass_domain = (real_t)0.0;
-    double mass_loc_domain = (real_t)0.0;
+    double mass_domain = 0.0;
+    double mass_loc_domain = 0.0;
     real_t global_mass = 0.0;
 
     FOR_REDUCE_SUM(node_gid, 0, mesh.num_owned_nodes, mass_loc_domain, {

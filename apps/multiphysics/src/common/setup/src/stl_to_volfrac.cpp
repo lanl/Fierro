@@ -234,10 +234,10 @@ int paint_stl_on_mesh(DCArrayKokkos<real_t> &elem_geo_volfrac_fill,
 
 
     // check for a closed surface and calculate volume
-    double sum0 = (real_t)0.0;
-    double sum1 = (real_t)0.0;
-    double sum2 = (real_t)0.0;
-    double sum3 = (real_t)0.0;
+    double sum0 = 0.0;
+    double sum1 = 0.0;
+    double sum2 = 0.0;
+    double sum3 = 0.0;
 
     // no MATAR reductions for multiple values yet, thus harding coding the kokkos loop
     Kokkos::parallel_reduce(

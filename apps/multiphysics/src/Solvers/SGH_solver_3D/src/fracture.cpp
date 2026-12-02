@@ -1385,8 +1385,8 @@ void cohesive_zone_var_update(
         }
 
         // calculating sigma sums and sigma product sums (deltaE_term in the residual traction)
-        double sigma_sum = (real_t)0.0;
-        double sigma_sum_exp = (real_t)0.0;
+        double sigma_sum = 0.0;
+        double sigma_sum_exp = 0.0;
         for (int j = 0; j < num_prony_terms; ++j) {
             //const real_t tau_j   = stress_bc_global_vars(bdy_set, prony_base + 1); // in Gavin's code, this is Eandrhom(j,1)
             const real_t tau_j = prony_params(j, 1);
@@ -1413,10 +1413,10 @@ void cohesive_zone_var_update(
         const real_t damp_term    = -sigma_sum_exp;
 
         // inverses gaurded
-        const real_t inv_uns_lambda_tdt = (u_n_star > (real_t)0.0 && lambda_tdt > (real_t)0.0) ? (real_t)1.0 / (u_n_star * lambda_tdt) : (real_t)0.0; // if lambda = 0, set inv to 0 to avoid div by zero (lambda == 0, traction == 0)
-        const real_t inv_uns_lambda_t   = (u_n_star > (real_t)0.0 && lambda_t   > (real_t)0.0) ? (real_t)1.0 / (u_n_star * lambda_t  ) : (real_t)0.0;
-        const real_t inv_uts_lambda_tdt = (u_t_star > (real_t)0.0 && lambda_tdt > (real_t)0.0) ? (real_t)1.0 / (u_t_star * lambda_tdt) : (real_t)0.0;
-        const real_t inv_uts_lambda_t   = (u_t_star > (real_t)0.0 && lambda_t   > (real_t)0.0) ? (real_t)1.0 / (u_t_star * lambda_t  ) : (real_t)0.0;
+        const real_t inv_uns_lambda_tdt = (u_n_star > (real_t)0.0 && lambda_tdt > (real_t)0.0) ? (real_t)1.0 / (u_n_star * lambda_tdt) : 0.0; // if lambda = 0, set inv to 0 to avoid div by zero (lambda == 0, traction == 0)
+        const real_t inv_uns_lambda_t   = (u_n_star > (real_t)0.0 && lambda_t   > (real_t)0.0) ? (real_t)1.0 / (u_n_star * lambda_t  ) : 0.0;
+        const real_t inv_uts_lambda_tdt = (u_t_star > (real_t)0.0 && lambda_tdt > (real_t)0.0) ? (real_t)1.0 / (u_t_star * lambda_tdt) : 0.0;
+        const real_t inv_uts_lambda_t   = (u_t_star > (real_t)0.0 && lambda_t   > (real_t)0.0) ? (real_t)1.0 / (u_t_star * lambda_t  ) : 0.0;
         
         delta_internal_vars(i,2) = // normal traction increment
               u_norm_mag_tdt * inv_uns_lambda_tdt * ((real_t)1.0 - alpha_tdt) * deltaE_term

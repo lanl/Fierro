@@ -605,7 +605,7 @@ double seed_vel_alignment(const real_t* x_I,
         mag2 += diff*diff;
     }
 
-    if (v_mag <= (real_t)1.0e-14 || mag2 <= (real_t)1.0e-28) return (real_t)0.0;
+    if (v_mag <= (real_t)1.0e-14 || mag2 <= (real_t)1.0e-28) return 0.0;
 
     return Kokkos::fabs(dot)/(Kokkos::sqrt(mag2)*v_mag);
 

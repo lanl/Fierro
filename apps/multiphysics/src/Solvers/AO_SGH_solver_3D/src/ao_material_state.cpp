@@ -12,7 +12,7 @@ KOKKOS_INLINE_FUNCTION
 double smooth_step_01(const real_t x, const real_t eps)
 {
     const real_t y = (x + eps) / ((real_t)2.0 * eps);
-    if (y < (real_t)0.0) { return (real_t)0.0; }
+    if (y < (real_t)0.0) { return 0.0; }
     if (y > (real_t)1.0) { return (real_t)1.0; }
     return ((real_t)3.0 - (real_t)2.0 * y) * y * y;
 }

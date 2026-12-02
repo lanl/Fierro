@@ -79,7 +79,7 @@ namespace OrthotropicLinearElasticStrengthModel {
                    const T3& C) {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
-                double sum = (real_t)0.0;
+                double sum = 0.0;
                 for (int k = 0; k < 3; k++) {
                     sum += A(i,k) * B(k,j);
                 }
@@ -110,7 +110,7 @@ namespace OrthotropicLinearElasticStrengthModel {
                    const int N) {
         for (int i = 0; i < N; i++) {
             for (int j = 0; j < N; j++) {
-                double sum = (real_t)0.0;
+                double sum = 0.0;
                 for (int k = 0; k < N; k++) {
                     sum += A(i,k) * B(k,j);
                 }
@@ -148,7 +148,7 @@ namespace OrthotropicLinearElasticStrengthModel {
         // Initialize eigvec to identity
         for (int i = 0; i < 3; i++)
             for (int j = 0; j < 3; j++)
-                eigvec(i,j) = (i == j) ? (real_t)1.0 : (real_t)0.0;
+                eigvec(i,j) = (i == j) ? (real_t)1.0 : 0.0;
 
         const int max_sweeps = 50;
         const real_t tol = 1.0e-14;
@@ -474,7 +474,7 @@ namespace OrthotropicLinearElasticStrengthModel {
                                     const ViewCArrayKokkos<real_t>& S_voigt) {
 
         for (int i = 0; i < 6; i++) {
-            double sum = (real_t)0.0;
+            double sum = 0.0;
             for (int j = 0; j < 6; j++) {
                 sum += C_ref[i][j] * E_voigt(j);
             }

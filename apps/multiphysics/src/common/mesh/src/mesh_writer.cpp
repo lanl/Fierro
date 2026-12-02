@@ -6004,7 +6004,7 @@ void MeshWriter::write_text_state(
 
         // ---- Data rows --------------------------------------------------
         auto dat_vec = [&out_point_state](real_t vx, real_t vy, real_t vz_raw, size_t num_dims) {
-            const real_t vz  = (num_dims == 3) ? vz_raw : (real_t)0.0;
+            const real_t vz  = (num_dims == 3) ? vz_raw : 0.0;
             const real_t mag = Kokkos::sqrt(vx*vx + vy*vy + vz*vz);
             fprintf(out_point_state,
                     "  %22.14e  %22.14e  %22.14e  %22.14e",
@@ -6613,7 +6613,7 @@ void MeshWriter::write_text_state_Pn(
         // Raw Z value is zeroed here for 2-D runs so callers always pass
         // the full [2] index without a conditional at the call site.
         auto dat_vec = [&out_point_state](real_t vx, real_t vy, real_t vz_raw, size_t num_dims) {
-            const real_t vz  = (num_dims == 3) ? vz_raw : (real_t)0.0;
+            const real_t vz  = (num_dims == 3) ? vz_raw : 0.0;
             const real_t mag = Kokkos::sqrt(vx*vx + vy*vy + vz*vz);
             fprintf(out_point_state,
                     "  %22.14e  %22.14e  %22.14e  %22.14e",

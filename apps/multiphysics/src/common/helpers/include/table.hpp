@@ -83,7 +83,7 @@ struct Table_t{
     // Assumes that the data in `independent_idx` is sorted in ascending order.
     KOKKOS_INLINE_FUNCTION
     real_t linear_interpolation_host(real_t independent_value, size_t dependent_idx, size_t independent_idx = 0) const {
-        if (num_rows == 0) return (real_t)0.0;
+        if (num_rows == 0) return 0.0;
         
         // Handle cases where independent_value is outside the range (clamping/extrapolation)
         // If independent_value is before the first point, return the first point's value
@@ -117,7 +117,7 @@ struct Table_t{
         }
         
         // Should not be reached given the boundary checks above
-        return (real_t)0.0;
+        return 0.0;
     }
 
     // Linear interpolation function for device side access
@@ -126,7 +126,7 @@ struct Table_t{
     // Assumes that the data in `independent_idx` is sorted in ascending order.
     KOKKOS_INLINE_FUNCTION
     real_t linear_interpolation(real_t independent_value, size_t dependent_idx, size_t independent_idx = 0) const {
-        if (num_rows == 0) return (real_t)0.0;
+        if (num_rows == 0) return 0.0;
         
         // Handle cases where independent_value is outside the range (clamping/extrapolation)
         // If independent_value is before the first point, return the first point's value
@@ -160,7 +160,7 @@ struct Table_t{
         }
         
         // Should not be reached given the boundary checks above
-        return (real_t)0.0;
+        return 0.0;
     }
 
     // Print the table to the console

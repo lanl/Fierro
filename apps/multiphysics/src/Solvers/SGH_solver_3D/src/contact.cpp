@@ -1676,7 +1676,7 @@ void sort(MPICArrayKokkos<real_t> &coords, size_t num_bdy_nodes, CArrayKokkos <s
 
     // Find the max and min for each dimension
     double temp = 0;
-    double local_x_max = (real_t)0.0;
+    double local_x_max = 0.0;
     FOR_REDUCE_MAX(i, 0, num_bdy_nodes, local_x_max, {
         if (local_x_max < coords(bdy_nodes(i),0))
         {
@@ -1686,7 +1686,7 @@ void sort(MPICArrayKokkos<real_t> &coords, size_t num_bdy_nodes, CArrayKokkos <s
     Kokkos::fence();
     x_max = temp;
     temp = 0;
-    double local_y_max = (real_t)0.0;
+    double local_y_max = 0.0;
     FOR_REDUCE_MAX(i, 0, num_bdy_nodes, local_y_max, {
         if (local_y_max < coords(bdy_nodes(i),1))
         {
@@ -1696,7 +1696,7 @@ void sort(MPICArrayKokkos<real_t> &coords, size_t num_bdy_nodes, CArrayKokkos <s
     Kokkos::fence();
     y_max = temp;
     temp = 0;
-    double local_z_max = (real_t)0.0;
+    double local_z_max = 0.0;
     FOR_REDUCE_MAX(i, 0, num_bdy_nodes, local_z_max, {
         if (local_z_max < coords(bdy_nodes(i),2))
         {
@@ -1706,7 +1706,7 @@ void sort(MPICArrayKokkos<real_t> &coords, size_t num_bdy_nodes, CArrayKokkos <s
     Kokkos::fence();
     z_max = temp;
     temp = 0;
-    double local_x_min = (real_t)0.0;
+    double local_x_min = 0.0;
     FOR_REDUCE_MIN(i, 0, num_bdy_nodes, local_x_min, {
         if (local_x_min > coords(bdy_nodes(i),0))
         {
@@ -1716,7 +1716,7 @@ void sort(MPICArrayKokkos<real_t> &coords, size_t num_bdy_nodes, CArrayKokkos <s
     Kokkos::fence();
     x_min = temp;
     temp = 0;
-    double local_y_min = (real_t)0.0;
+    double local_y_min = 0.0;
     FOR_REDUCE_MIN(i, 0, num_bdy_nodes, local_y_min, {
         if (local_y_min > coords(bdy_nodes(i),1))
         {
@@ -1726,7 +1726,7 @@ void sort(MPICArrayKokkos<real_t> &coords, size_t num_bdy_nodes, CArrayKokkos <s
     Kokkos::fence();
     y_min = temp;
     temp = 0;
-    double local_z_min = (real_t)0.0;
+    double local_z_min = 0.0;
     FOR_REDUCE_MIN(i, 0, num_bdy_nodes, local_z_min, {
         if (local_z_min > coords(bdy_nodes(i),2))
         {
@@ -1736,7 +1736,7 @@ void sort(MPICArrayKokkos<real_t> &coords, size_t num_bdy_nodes, CArrayKokkos <s
     Kokkos::fence();
     z_min = temp;
     temp = 0;
-    double local_vx_max = (real_t)0.0;
+    double local_vx_max = 0.0;
     FOR_REDUCE_MAX(i, 0, num_bdy_nodes, local_vx_max, {
         if (local_vx_max < vel(bdy_nodes(i),0))
         {
@@ -1746,7 +1746,7 @@ void sort(MPICArrayKokkos<real_t> &coords, size_t num_bdy_nodes, CArrayKokkos <s
     Kokkos::fence();
     vx_max = temp;
     temp = 0;
-    double local_vy_max = (real_t)0.0;
+    double local_vy_max = 0.0;
     FOR_REDUCE_MAX(i, 0, num_bdy_nodes, local_vy_max, {
         if (local_vy_max < vel(bdy_nodes(i),1))
         {
@@ -1756,7 +1756,7 @@ void sort(MPICArrayKokkos<real_t> &coords, size_t num_bdy_nodes, CArrayKokkos <s
     Kokkos::fence();
     vy_max = temp;
     temp = 0;
-    double local_vz_max = (real_t)0.0;
+    double local_vz_max = 0.0;
     FOR_REDUCE_MAX(i, 0, num_bdy_nodes, local_vz_max, {
         if (local_vz_max < vel(bdy_nodes(i),2))
         {
@@ -1766,7 +1766,7 @@ void sort(MPICArrayKokkos<real_t> &coords, size_t num_bdy_nodes, CArrayKokkos <s
     Kokkos::fence();
     vz_max = temp;
     temp = 0;
-    double local_ax_max = (real_t)0.0;
+    double local_ax_max = 0.0;
     FOR_REDUCE_MAX(i, 0, num_bdy_nodes, local_ax_max, {
         real_t ax = 0;
         for (size_t corner_lid = 0; corner_lid < num_corners_in_node(bdy_nodes(i)); corner_lid++)
@@ -1784,7 +1784,7 @@ void sort(MPICArrayKokkos<real_t> &coords, size_t num_bdy_nodes, CArrayKokkos <s
     Kokkos::fence();
     ax_max = temp;
     temp = 0;
-    double local_ay_max = (real_t)0.0;
+    double local_ay_max = 0.0;
     FOR_REDUCE_MAX(i, 0, num_bdy_nodes, local_ay_max, {
         real_t ay = 0;
         for (size_t corner_lid = 0; corner_lid < num_corners_in_node(bdy_nodes(i)); corner_lid++)
@@ -1802,7 +1802,7 @@ void sort(MPICArrayKokkos<real_t> &coords, size_t num_bdy_nodes, CArrayKokkos <s
     Kokkos::fence();
     ay_max = temp;
     temp = 0;
-    double local_az_max = (real_t)0.0;
+    double local_az_max = 0.0;
     FOR_REDUCE_MAX(i, 0, num_bdy_nodes, local_az_max, {
         real_t az = 0;
         for (size_t corner_lid = 0; corner_lid < num_corners_in_node(bdy_nodes(i)); corner_lid++)
@@ -2488,7 +2488,7 @@ void mat_mul(const ViewCArrayKokkos<real_t> &A, const ViewCArrayKokkos<real_t> &
 KOKKOS_FUNCTION
 double norm(const ViewCArrayKokkos<real_t> &x)
 {
-    double sum = (real_t)0.0;
+    double sum = 0.0;
     for (size_t i = 0; i < x.size(); i++)
     {
         sum += Kokkos::pow(x(i), 2);
@@ -2521,7 +2521,7 @@ void inv(const ViewCArrayKokkos<real_t> &A, ViewCArrayKokkos<real_t> &A_inv, con
 KOKKOS_FUNCTION
 double dot(const ViewCArrayKokkos<real_t> &a, const ViewCArrayKokkos<real_t> &b)
 {
-    double sum = (real_t)0.0;
+    double sum = 0.0;
     for (size_t i = 0; i < a.size(); i++)
     {
         sum += a(i)*b(i);
@@ -2811,7 +2811,7 @@ void contact_state_t::initialize(size_t num_dims, size_t num_nodes_in_surf, cons
                           size_t n1 = nodes_in_surf(bdy_surfs(i),j); // current node
                           size_t n2 = nodes_in_surf(bdy_surfs(i),j+1); // next node
 
-                          double sum_sq = (real_t)0.0;
+                          double sum_sq = 0.0;
 
                           for (int k = 0; k < 3; k++)
                           {
@@ -2824,7 +2824,7 @@ void contact_state_t::initialize(size_t num_dims, size_t num_nodes_in_surf, cons
                           size_t n1 = nodes_in_surf(bdy_surfs(i),0); // current node
                           size_t n2 = nodes_in_surf(bdy_surfs(i),3); // next node
 
-                          double sum_sq = (real_t)0.0;
+                          double sum_sq = 0.0;
 
                           for (int k = 0; k < 3; k++)
                           {

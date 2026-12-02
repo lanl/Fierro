@@ -154,8 +154,8 @@ double TLQS3D::get_alpha(
     temporary.communicate();
 
     // Kernel 2: p^T * temporary over owned nodes only, then Allreduce
-    double ptkp = (real_t)0.0;
-    double loc_ptkp = (real_t)0.0;
+    double ptkp = 0.0;
+    double loc_ptkp = 0.0;
     FOR_REDUCE_SUM(node_gid, 0, (int)num_owned_nodes, loc_ptkp, {
         if(shared_tally_owned_nodes(node_gid)){
             for (int j = 0; j < 3; j++) {

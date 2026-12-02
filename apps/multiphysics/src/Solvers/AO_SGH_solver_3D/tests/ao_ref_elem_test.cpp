@@ -165,7 +165,7 @@ static void test_partition_of_unity()
         ref.init(p_order, /*num_dim=*/3, BasisType::LagrangeGLL, quad);
 
         for (size_t q = 0; q < ref.num_qpts_1d; q++) {
-            double sum = (real_t)0.0;
+            double sum = 0.0;
             for (size_t d = 0; d < ref.num_dofs_1d; d++) {
                 sum += ref.basis_1d.host(q, d);
             }
@@ -182,7 +182,7 @@ static void test_partition_of_unity()
         ref.init(p_order, /*num_dim=*/3, BasisType::LagrangeGL, quad);
 
         for (size_t q = 0; q < ref.num_qpts_1d; q++) {
-            double sum = (real_t)0.0;
+            double sum = 0.0;
             for (size_t d = 0; d < ref.num_dofs_1d; d++) {
                 sum += ref.basis_1d.host(q, d);
             }
@@ -224,7 +224,7 @@ static void test_gl_quadrature_exactness()
                 approx += w * Kokkos::pow(x, static_cast<double>(p));
             }
             const real_t exact = (p % 2 == 0) ? ((real_t)2.0 / (static_cast<double>(p) + (real_t)1.0))
-                                              : (real_t)0.0;
+                                              : 0.0;
             char label[128];
             std::snprintf(label, sizeof(label),
                           "GL(%zu) integrates x^%zu",

@@ -243,7 +243,7 @@ void LevelSet::update_level_set(
         const real_t signum = GaussPoints_level_set(gauss_point)/( Kokkos::sqrt(GaussPoints_level_set(gauss_point)*GaussPoints_level_set(gauss_point) + deltaX*deltaX));
 
         // loop over the each node in the elem
-        double sum_weights = (real_t)0.0;  // the sum of all corner weights in element
+        double sum_weights = 0.0;  // the sum of all corner weights in element
         for (size_t node_lid = 0; node_lid < mesh.num_nodes_in_elem; node_lid++) {
 
             // Get node gid

@@ -291,7 +291,7 @@ int frictionless_increment(const size_t bdy_node_lid,
     // the pair can close the gap only if some node of it can move
     // (constrained dofs have c = 0; a fully fixed pair has a singular dR/df)
     // ---------------------------------------------------------------
-    double c_sum = (real_t)0.0;
+    double c_sum = 0.0;
     for (size_t dim = 0; dim < 3; dim++) {
         c_sum += bdy_node_compliance(bdy_node_lid, dim);
         for (size_t k = 0; k < num_surf_nodes; k++) {
@@ -549,8 +549,8 @@ bool force_resolution(const size_t num_active,
 
     for (size_t iter = 0; iter < max_global_iter; iter++) {
 
-        double max_dF = (real_t)0.0;
-        double max_F  = (real_t)0.0;
+        double max_dF = 0.0;
+        double max_F  = 0.0;
 
         // -----------------------------------------------------------
         // 1. increment: one thread per active node, serial over its pairs
@@ -740,8 +740,8 @@ void get_contact_force_change(const size_t num_bdy_nodes,
                               double& max_dF,
                               double& max_F)
 {
-    max_dF = (real_t)0.0;
-    max_F  = (real_t)0.0;
+    max_dF = 0.0;
+    max_F  = 0.0;
 
     Kokkos::parallel_reduce(
         "contact_force_change",
@@ -937,7 +937,7 @@ void AO_contact_resolve(const size_t num_bdy_surfs,
 KOKKOS_INLINE_FUNCTION
 static double contact_outer_residual(const real_t F_prop, const real_t F_used)
 {
-    if (F_used <= (real_t)0.0 && F_prop <= (real_t)0.0) return (real_t)0.0;
+    if (F_used <= (real_t)0.0 && F_prop <= (real_t)0.0) return 0.0;
     return F_prop - F_used;
 } // end contact_outer_residual
 
@@ -1047,8 +1047,8 @@ void AO_contact_relax_forces(const size_t num_active,
     // ---------------------------------------------------------------
     if (have_history && !reset) {
 
-        double num = (real_t)0.0;
-        double den = (real_t)0.0;
+        double num = 0.0;
+        double den = 0.0;
 
         Kokkos::parallel_reduce(
             "contact_aitken_sums",
