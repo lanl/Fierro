@@ -78,7 +78,7 @@ KOKKOS_BUILD_DIR="$LIB_DIR/kokkos/build_kokkos_$kokkos_build_type"
 # Check if the 'kokkos' directory exists in the parent directory; if not, clone it
 if [ ! -d "$KOKKOS_SOURCE_DIR" ]; then
   echo "Directory 'kokkos' does not exist in '$LIB_DIR', downloading 'kokkos'...."
-  git clone --depth 1 https://github.com/kokkos/kokkos.git "$KOKKOS_SOURCE_DIR"
+  git clone --depth 1 --branch 5.2.1 https://github.com/kokkos/kokkos.git "$KOKKOS_SOURCE_DIR"
 else
   echo "Directory 'kokkos' exists in '$LIB_DIR', skipping 'kokkos' download"
 fi

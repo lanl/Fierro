@@ -90,15 +90,17 @@ fi
 cmake_options=(
     -D CMAKE_INSTALL_PREFIX="${MATAR_INSTALL_DIR}"
     -D CMAKE_PREFIX_PATH="${KOKKOS_INSTALL_DIR}"
+    -D MATAR_USE_EXTERNAL_KOKKOS=ON
+    -D Kokkos_ROOT="${KOKKOS_INSTALL_DIR}"
 )
 
 if [ "$kokkos_build_type" = "none" ]; then
     cmake_options+=(
-        -D Matar_ENABLE_KOKKOS=OFF
+        -D MATAR_ENABLE_KOKKOS=OFF
     )
 else
     cmake_options+=(
-        -D Matar_ENABLE_KOKKOS=ON
+        -D MATAR_ENABLE_KOKKOS=ON
     )
 fi
 
