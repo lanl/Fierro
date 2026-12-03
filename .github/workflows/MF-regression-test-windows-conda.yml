@@ -32,15 +32,7 @@ jobs:
     - uses: actions/checkout@v4
       with:
         fetch-depth: 1
-
-    # actions/checkout follows the Elements gitlink commit, not branch = MATAR_Updates
-    # in .gitmodules. Update only Elements to that branch tip, then init nested
-    # submodules (e.g. matar) at the commits pinned by that Elements revision.
-    - name: Update Elements to configured branch
-      run: |
-        git submodule sync -- lib/Elements
-        git submodule update --init --remote -- lib/Elements
-        git -C lib/Elements submodule update --init --recursive
+        submodules: recursive
 
     - name: Set up Miniconda
       uses: conda-incubator/setup-miniconda@v3
