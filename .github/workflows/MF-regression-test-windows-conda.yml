@@ -1,0 +1,86 @@
+name: Multiphysics Regression Tests (Windows Conda)
+
+on:
+  push:
+    branches: [ main, CMake_build ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  Regression-Tests:
+    name: Regression Tests (${{ matrix.name }})
+    runs-on: windows-2022
+    timeout-minutes: 180
+    defaults:
+      run:
+        # cmd.exe is required: PowerShell does not honor "^" continuations or
+        # cmd "set" for INCLUDE (needed so ifx finds iso_c_binding).
+        shell: cmd /C CALL {0}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Serial
+            cmake_args: -DFIERRO_ENABLE_OPENMP=OFF
+            omp_threads: "1"
+          - name: OpenMP
+            cmake_args: -DFIERRO_ENABLE_OPENMP=ON
+            omp_threads: "2"
+
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 1
+        submodules: recursive
+
+    - name: Set up Miniconda
+      uses: conda-incubator/setup-miniconda@v3
+      with:
+        auto-update-conda: true
+        activate-environment: fierro
+        python-version: "3.12"
+        channels: conda-forge
+        channel-priority: strict
+
+    - name: Install dependencies
+      run: |
+        conda install -y ^
+          clang clangxx lld llvm-tools ^
+          ifx_win-64 ^
+          impi-devel impi_rt ^
+          winflexbison ^
+          pthreads-win32 ^
+          llvm-openmp ^
+          cmake ninja git zlib python
+
+    - name: Configure CMake
+      run: |
+        set "INCLUDE=%CONDA_PREFIX%\opt\compiler\include\intel64;%INCLUDE%"
+        where clang-cl
+        where ifx
+        where lld-link
+        mkdir apps\multiphysics\build
+        cd apps\multiphysics\build
+        cmake .. -G Ninja ^
+          -DCMAKE_C_COMPILER=clang-cl ^
+          -DCMAKE_CXX_COMPILER=clang-cl ^
+          -DCMAKE_Fortran_COMPILER=ifx ^
+          -DCMAKE_LINKER=lld-link ^
+          -DCMAKE_BUILD_TYPE=RelWithDebInfo ^
+          ${{ matrix.cmake_args }}
+
+    - name: Build Fierro
+      run: |
+        set "INCLUDE=%CONDA_PREFIX%\opt\compiler\include\intel64;%INCLUDE%"
+        cd apps\multiphysics\build
+        ninja -j%NUMBER_OF_PROCESSORS%
+
+    - name: Run Regression Tests
+      env:
+        OMP_NUM_THREADS: ${{ matrix.omp_threads }}
+        OMP_PROC_BIND: spread
+        OMP_PLACES: threads
+      run: |
+        cd apps\multiphysics\regression_tests
+        python test_refactor.py
